@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportar Incidencia Ambiental | ITSSAT ECOREPORT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="page-form">
+
+<header class="topbar">
+  <div class="logo-area">
+    <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+    <div>
+      <h2>ITSSAT ECOREPORT</h2>
+      <span>Reporta · Cuida · Transforma</span>
+    </div>
+  </div>
+  <div class="user-badge">
+    <i class="fa-solid fa-user"></i>
+    <span>Usuario</span>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- HERO -->
+  <section class="form-hero">
+    <div class="form-hero-icon">
+      <i class="fa-solid fa-seedling"></i>
+    </div>
+    <div>
+      <h1>Reporta una incidencia ambiental</h1>
+      <p>
+        Tu voz ayuda a cuidar el ITSSAT. Cuéntanos qué observaste y el equipo
+        administrativo le dará seguimiento lo antes posible.
+      </p>
+
+      <div class="form-hero-steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <span>Describe qué pasó</span>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <span>Indica dónde fue</span>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <span>Envía tu reporte</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="card form-card" id="formCard">
+    <h2 class="form-title"><i class="fa-solid fa-file-circle-plus"></i> Datos del reporte</h2>
+
+    <form id="reportForm" novalidate>
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-tags"></i> Categoría *</label>
+          <select name="categoria" required>
+            <option value="">Selecciona una categoría…</option>
+            <option>Residuos sólidos</option>
+            <option>Fuga de agua</option>
+            <option>Contaminación</option>
+            <option>Deforestación</option>
+            <option>Ruido</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-location-dot"></i> Ubicación *</label>
+          <input type="text" name="ubicacion" placeholder="Ej. Edificio A, Pasillo 2" required>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-regular fa-calendar"></i> Fecha del suceso *</label>
+          <input type="date" name="fecha" required>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-triangle-exclamation"></i> Prioridad</label>
+          <select name="prioridad">
+            <option value="Baja">Baja</option>
+            <option value="Media" selected>Media</option>
+            <option value="Alta">Alta</option>
+            <option value="Crítica">Crítica</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label><i class="fa-solid fa-pen"></i> Descripción *</label>
+        <textarea name="descripcion" rows="5"
+          placeholder="Describe con detalle qué observaste: qué pasó, dónde y desde cuándo…" required></textarea>
+        <small class="form-hint">
+          <i class="fa-solid fa-circle-info"></i>
+          Tu reporte se registrará como <strong>Pendiente</strong> y será revisado por el administrador.
+        </small>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn btn-secondary">
+          <i class="fa-solid fa-eraser"></i> Limpiar
+        </button>
+        <button type="submit" class="btn btn-primary">
+          <i class="fa-solid fa-paper-plane"></i> Enviar Reporte
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- MENSAJE DE ÉXITO (oculto al inicio) -->
+  <section class="card success-card" id="successCard" hidden>
+    <div class="success-icon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h2>¡Reporte enviado con éxito!</h2>
+    <p>
+      Gracias por ayudar a cuidar el medio ambiente en el ITSSAT.
+      Tu reporte fue registrado como <strong>Pendiente</strong> y el
+      administrador le dará seguimiento.
+    </p>
+    <div class="success-info">
+      <div>
+        <span class="success-label">Folio del reporte</span>
+        <strong id="successFolio">#0</strong>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btnNuevoReporte">
+      <i class="fa-solid fa-plus"></i> Enviar otro reporte
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <div>Copyright © 2026 <strong>ITSSAT ECOREPORT</strong></div>
+  <div>Cáceres Ruiz Estrella | Chapol Seba Isai | Mendoza Naranjo Geovanny</div>
+</footer>
+
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMessage">Listo</span>
+</div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>

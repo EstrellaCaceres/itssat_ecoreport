@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITSSAT ECOREPORT | Panel de Administración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo-area">
+    <img src="C:/xampp/htdocs/ecoreport/imglogo-itssat.png" alt="ITSSAT" class="brand-logo"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <div class="logo-icon fallback-logo" style="display:none;">
+      <i class="fa-solid fa-leaf"></i>
+    </div>
+    <div class="logo-text">
+      <h2>ITSSAT ECOREPORT</h2>
+      <span>Panel de Administración</span>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="formulario.html"><i class="fa-solid fa-plus-circle"></i> Nuevo Reporte</a>
+  </nav>
+</header>
+
+<main class="content">
+
+  <!-- HERO -->
+  <div class="welcome-bar">
+    <div>
+      <h1>Panel de Control Ambiental</h1>
+      <p>Revisa los reportes del ITSSAT y evalúa el programa 100% Libre de Plástico.</p>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PESTAÑAS -->
+  <!-- ============================================ -->
+  <div class="tabs">
+    <button class="tab active" data-tab="reportes">
+      <i class="fa-solid fa-list-check"></i> Reportes
+    </button>
+    <button class="tab" data-tab="estadisticas">
+      <i class="fa-solid fa-chart-column"></i> Estadísticas
+    </button>
+    <button class="tab" data-tab="plastico">
+      <i class="fa-solid fa-recycle"></i> Programa 0 Plásticos
+    </button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TAB: REPORTES -->
+  <!-- ============================================ -->
+  <section class="tab-panel active" id="tab-reportes">
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="card kpi-card kpi-blue">
+        <div class="kpi-icon"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+        <div class="kpi-label">Total de Reportes</div>
+        <div class="kpi-number" id="kpiTotal">0</div>
+      </div>
+      <div class="card kpi-card kpi-green">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="kpi-label">Atendidos</div>
+        <div class="kpi-number" id="kpiAtendidos">0</div>
+      </div>
+      <div class="card kpi-card kpi-yellow">
+        <div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="kpi-label">Pendientes</div>
+        <div class="kpi-number" id="kpiPendientes">0</div>
+      </div>
+      <div class="card kpi-card kpi-red">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+        <div class="kpi-label">Críticos</div>
+        <div class="kpi-number" id="kpiCriticos">0</div>
+      </div>
+    </div>
+
+    <!-- Reportes pendientes -->
+    <div class="card table-card">
+      <div class="table-header">
+        <div>
+          <h3><i class="fa-solid fa-hourglass-half"></i> Reportes pendientes y en proceso</h3>
+          <p class="table-subtitle">Aquí gestionas cada reporte. Al atenderlo desaparece de esta lista.</p>
+        </div>
+        <span id="tableCount" class="table-count">0 reportes</span>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Categoría</th>
+              <th>Ubicación</th>
+              <th>Fecha</th>
+              <th>Descripción</th>
+              <th>Prioridad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Reportes atendidos -->
+    <div class="card table-card">
+      <div class="table-header">
+        <div>
+          <h3><i class="fa-solid fa-circle-check"></i> Historial de reportes atendidos</h3>
+          <p class="table-subtitle">Registro de incidencias resueltas.</p>
+        </div>
+        <span id="attendedCount" class="table-count">0 reportes</span>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Categoría</th>
+              <th>Ubicación</th>
+              <th>Fecha</th>
+              <th>Descripción</th>
+              <th>Prioridad</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="attendedTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- TAB: ESTADÍSTICAS -->
+  <!-- ============================================ -->
+  <section class="tab-panel" id="tab-estadisticas">
+    <div class="charts-grid">
+      <div class="card chart-card">
+        <h3>Reportes por categoría</h3>
+        <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <h3>Reportes por estado</h3>
+        <div class="chart-container"><canvas id="statusChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-header-row">
+        <h3><i class="fa-regular fa-calendar-days"></i> Reportes mensuales (últimos 6 meses)</h3>
+        <div class="chart-badge" id="monthlyTotal">Total: 0 reportes</div>
+      </div>
+      <div class="chart-container chart-tall"><canvas id="monthlyChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- TAB: PROGRAMA 0 PLÁSTICOS (AL FINAL) -->
+  <!-- ============================================ -->
+  <section class="tab-panel" id="tab-plastico">
+
+    <div class="card plastic-program">
+      <div class="plastic-program-header">
+        <div class="plastic-program-title">
+          <div class="plastic-icon"><i class="fa-solid fa-recycle"></i></div>
+          <div>
+            <h2>Programa 100% Libre de Plástico de un Solo Uso</h2>
+            <p>Haz click en un área para cambiar su estado entre las 3 categorías.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen -->
+      <div class="plastic-summary">
+        <div class="summary-pill summary-green">
+          <i class="fa-solid fa-circle-check"></i>
+          <div>
+            <strong id="sumCumplimiento">0</strong>
+            <span>en cumplimiento</span>
+          </div>
+        </div>
+        <div class="summary-pill summary-yellow">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong id="sumPreventivo">0</strong>
+            <span>en preventivo</span>
+          </div>
+        </div>
+        <div class="summary-pill summary-red">
+          <i class="fa-solid fa-circle-xmark"></i>
+          <div>
+            <strong id="sumIncumplimiento">0</strong>
+            <span>en incumplimiento</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 columnas -->
+      <div class="areas-columns">
+
+        <!-- CUMPLIMIENTO -->
+        <div class="area-column column-green">
+          <div class="column-header">
+            <div class="column-title">
+              <span class="column-dot dot-green"></span>
+              <h3>Cumplimiento</h3>
+            </div>
+            <span class="column-count" id="countCumplimiento">0</span>
+          </div>
+          <p class="column-desc">Sin plásticos de un solo uso</p>
+          <div class="area-list" id="listCumplimiento"></div>
+        </div>
+
+        <!-- PREVENTIVO -->
+        <div class="area-column column-yellow">
+          <div class="column-header">
+            <div class="column-title">
+              <span class="column-dot dot-yellow"></span>
+              <h3>Preventivo</h3>
+            </div>
+            <span class="column-count" id="countPreventivo">0</span>
+          </div>
+          <p class="column-desc">Se encontró 1 producto plástico</p>
+          <div class="area-list" id="listPreventivo"></div>
+        </div>
+
+        <!-- INCUMPLIMIENTO -->
+        <div class="area-column column-red">
+          <div class="column-header">
+            <div class="column-title">
+              <span class="column-dot dot-red"></span>
+              <h3>Incumplimiento</h3>
+            </div>
+            <span class="column-count" id="countIncumplimiento">0</span>
+          </div>
+          <p class="column-desc">Se encontraron 3 o más productos plásticos</p>
+          <div class="area-list" id="listIncumplimiento"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>Copyright © 2026 <strong>ITSSAT ECOREPORT</strong></div>
+  <div>Cáceres Ruiz Estrella | Chapol Seba Isai | Mendoza Naranjo Geovanny</div>
+</footer>
+
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastMessage">Listo</span>
+</div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
